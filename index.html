@@ -6,6 +6,69 @@
 <meta name="theme-color" content="#0b1020">
 <title>SUMO 15×15 — Регламент и подготовка</title>
 <style>
+
+/* === ЭФФЕКТЫ НАВЕДЕНИЯ НА РАМКИ === */
+
+.card,
+.stat,
+.hero-art,
+.ringbox,
+.quizbox,
+.table-wrap,
+.callout {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+/* Основное голубое свечение */
+@media (hover: hover) {
+    .card:hover,
+    .stat:hover,
+    .hero-art:hover,
+    .ringbox:hover,
+    .quizbox:hover,
+    .table-wrap:hover,
+    .callout:hover {
+        transform: translateY(-5px);
+        border-color: var(--cyan);
+        box-shadow:
+            0 0 8px #5ee7f555,
+            0 0 22px #5ee7f522,
+            0 14px 35px #0007;
+    }
+
+    /* Предупреждающие карточки сохраняют красный цвет */
+    .card.warning:hover {
+        border-color: var(--red);
+        box-shadow:
+            0 0 10px #ff718555,
+            0 0 25px #ff718522,
+            0 14px 35px #0007;
+    }
+}
+
+/* Плавное появление подсветки при переходе клавиатурой */
+.card:focus-within,
+.quizbox:focus-within {
+    border-color: var(--cyan);
+}
+
+/* Убираем движение, если пользователь отключил анимации */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .stat,
+    .hero-art,
+    .ringbox,
+    .quizbox,
+    .table-wrap,
+    .callout {
+        transition: none;
+    }
+}
+
 :root{
   --bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--text:#edf3ff;--muted:#a9b6cf;
   --line:#2a3856;--cyan:#5ee7f5;--orange:#ffb454;--green:#73e0a1;--red:#ff7185;
